@@ -5,78 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YOUSEF_KRETOS.app - تطبيقات PS4</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background-color: #0d1117;
             color: #e6edf3;
             font-family: Arial, Tahoma, sans-serif;
             padding: 20px;
             text-align: center;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url("logo.png") center center / cover no-repeat;
+            opacity: 0.16;
+            z-index: -2;
+            pointer-events: none;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(13, 17, 23, 0.82) 0%, rgba(13, 17, 23, 0.94) 100%);
+            z-index: -1;
+            pointer-events: none;
         }
         header {
-            margin-bottom: 25px;
-            padding: 20px;
-            background-color: #161b22;
+            margin-bottom: 22px;
+            padding: 22px;
+            background-color: rgba(22, 27, 34, 0.9);
             border: 1px solid #30363d;
             border-radius: 12px;
-            max-width: 1000px;
+            max-width: 1050px;
             margin-left: auto;
             margin-right: auto;
         }
         .site-logo {
-            width: 130px;
-            height: 130px;
+            width: 118px;
+            height: 118px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid #58a6ff;
             margin-bottom: 12px;
+            background-color: #0d1117;
         }
-        h1 {
-            color: #58a6ff;
-            font-size: 28px;
-            margin-bottom: 8px;
-        }
-        .credits {
-            color: #f0883e;
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-        .subtitle {
-            color: #8b949e;
+        h1 { color: #58a6ff; font-size: 28px; margin-bottom: 8px; }
+        .credits { color: #f0883e; font-size: 16px; font-weight: bold; margin-bottom: 6px; }
+        .subtitle { color: #9da7b3; font-size: 14px; }
+        .notice-bar {
+            max-width: 1050px;
+            margin: 0 auto 18px auto;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background-color: rgba(240, 136, 62, 0.14);
+            border: 1px solid rgba(240, 136, 62, 0.45);
+            color: #ffd8b5;
             font-size: 14px;
+            display: none;
         }
-        .controls {
-            max-width: 1000px;
-            margin: 0 auto 25px auto;
-        }
+        .controls { max-width: 1050px; margin: 0 auto 24px auto; }
         #searchInput {
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
             padding: 12px 16px;
             border-radius: 8px;
             border: 1px solid #30363d;
-            background-color: #161b22;
+            background-color: rgba(22, 27, 34, 0.95);
             color: #ffffff;
             font-size: 16px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             outline: none;
         }
-        #searchInput:focus {
-            border-color: #58a6ff;
-        }
-        .filters {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-        }
+        .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
         .filter-btn {
-            background-color: #21262d;
+            background-color: rgba(33, 38, 45, 0.95);
             color: #c9d1d9;
             border: 1px solid #30363d;
             padding: 8px 14px;
@@ -94,14 +99,14 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 15px;
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 0 auto;
         }
         .card {
-            background-color: #161b22;
+            background-color: rgba(22, 27, 34, 0.92);
             border: 1px solid #30363d;
             border-radius: 10px;
-            width: 260px;
+            width: 265px;
             padding: 16px;
             text-align: center;
             display: flex;
@@ -117,17 +122,8 @@
             display: inline-block;
             margin-bottom: 8px;
         }
-        .card h3 {
-            color: #ffffff;
-            font-size: 17px;
-            margin-bottom: 8px;
-        }
-        .card p {
-            color: #8b949e;
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 14px;
-        }
+        .card h3 { color: #ffffff; font-size: 17px; margin-bottom: 8px; }
+        .card p { color: #9da7b3; font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
         .btn {
             display: block;
             padding: 10px;
@@ -138,27 +134,27 @@
             font-weight: bold;
             font-size: 14px;
         }
-        .btn:hover {
-            background-color: #2ea043;
-        }
+        .btn:hover { background-color: #2ea043; }
+        .btn.disabled { background-color: #30363d; color: #8b949e; cursor: not-allowed; }
         footer {
             margin-top: 40px;
-            padding: 15px;
-            color: #8b949e;
+            padding: 16px;
+            color: #9da7b3;
             font-size: 14px;
             border-top: 1px solid #30363d;
+            background-color: rgba(13, 17, 23, 0.85);
         }
     </style>
 </head>
 <body>
-
     <header>
-        <!-- صورة المستودع logo.png -->
-        <img src="logo.png" alt="YOUSEF KRETOS" class="site-logo">
+        <img src="logo.png" alt="YOUSEF KRETOS" class="site-logo" onerror="this.style.display='none'">
         <h1>YOUSEF_KRETOS.app</h1>
         <p class="credits">خاص يوسف كريتوس | تطوير وتصميم سيف</p>
-        <p class="subtitle">موقع تنزيل تطبيقات PS4 Homebrew مباشرة من داخل متصفح البلايستيشن 4</p>
+        <p class="subtitle">بوابة تحميل تطبيقات PS4 Homebrew عبر مصادر خارجية (بدون استضافة الملفات في مستودعك)</p>
     </header>
+
+    <div id="noticeBar" class="notice-bar"></div>
 
     <div class="controls">
         <input type="text" id="searchInput" placeholder="ابحث عن تطبيق..." onkeyup="filterApps()">
@@ -174,412 +170,126 @@
         </div>
     </div>
 
-    <div class="container" id="appList">
-
-        <!-- 1. متاجر التطبيقات وإدارة الحزم -->
-        <div class="card" data-category="stores">
-            <div>
-                <span class="card-cat">المتاجر والـ PKG</span>
-                <h3>Homebrew Store</h3>
-                <p>المتجر الرئيسي لتحميل التطبيقات والألعاب المجانية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="stores">
-            <div>
-                <span class="card-cat">المتاجر والـ PKG</span>
-                <h3>Itemzflow</h3>
-                <p>مدير ألعاب وتطبيقات متقدم، يدعم عمل Dump وتشغيل الألعاب من الهارد الخارجي.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="stores">
-            <div>
-                <span class="card-cat">المتاجر والـ PKG</span>
-                <h3>Remote Package Installer</h3>
-                <p>لتثبيت ملفات PKG عن بُعد عبر الشبكة المحلية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="stores">
-            <div>
-                <span class="card-cat">المتاجر والـ PKG</span>
-                <h3>DirectPackageInstaller</h3>
-                <p>نسخة مساعدة لإرسال الروابط وتثبيتها مباشرة من الكمبيوتر أو الهاتف.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="stores">
-            <div>
-                <span class="card-cat">المتاجر والـ PKG</span>
-                <h3>EzRemote Client</h3>
-                <p>عميل FTP/SMB/WebDAV لتحميل وتثبيت الـ PKG مباشرة من الخوادم.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="stores">
-            <div>
-                <span class="card-cat">المتاجر والـ PKG</span>
-                <h3>PS4-RPI</h3>
-                <p>نسخة خفيفة أخرى من مثبت الحزم عن بُعد.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <!-- 2. إدارة الملفات والنظام -->
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>PS4-Xplorer 2.0</h3>
-                <p>مدير الملفات الأشهر للجهاز (نسخ، نقل، حذف، فك ضغط، تثبيت PKG).</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>Apollo Save Tool</h3>
-                <p>إدارة ملفات التخزين، فك التشفير، النسخ الاحتياطي وفتح التروفيات.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>PS4 Temperature</h3>
-                <p>عرض حرارة المعالج والـ APU وتعديل سرعة المروحة.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>Orbis Toolbox</h3>
-                <p>قائمة أدوات للمطورين وإضافة ميزات لواجهة النظام.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>PS4 Toolset</h3>
-                <p>مجموعة أدوات مساعدة لفحص النظام وإدارة الذاكرة.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>PS4 Database Rebuilder</h3>
-                <p>إعادة بناء قاعدة البيانات وإظهار الألعاب المختفية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>PS4 Update Blocker</h3>
-                <p>منع الجهاز من تحميل تحديثات النظام الرسمية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="system">
-            <div>
-                <span class="card-cat">الملفات والنظام</span>
-                <h3>Account Activator (OffAct)</h3>
-                <p>تفعيل حساب الأوفلاين لتصدير التخزينات والـ Remote Play بدون PSN.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <!-- 3. الغش والتعديل -->
-        <div class="card" data-category="cheats">
-            <div>
-                <span class="card-cat">الغش والباتشات</span>
-                <h3>PS4 Cheats Manager</h3>
-                <p>تحميل وتحديث ملفات الشيتات وتفعيلها عبر GoldHEN.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="cheats">
-            <div>
-                <span class="card-cat">الغش والباتشات</span>
-                <h3>GoldHEN Cheats Menu</h3>
-                <p>قائمة وتحديثات الشيتات المتوافقة مع GoldHEN.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="cheats">
-            <div>
-                <span class="card-cat">الغش والباتشات</span>
-                <h3>Game Patch Manager</h3>
-                <p>إدارة وتفعيل الباتشات مثل فتح 60 فريم أو رفع الدقة.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="cheats">
-            <div>
-                <span class="card-cat">الغش والباتشات</span>
-                <h3>PS4-Debug</h3>
-                <p>لربط الجهاز بأدوات الكمبيوتر لتعديل القيم في الذاكرة.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <!-- 4. مشغلات الوسائط والبث -->
-        <div class="card" data-category="media">
-            <div>
-                <span class="card-cat">الوسائط والبث</span>
-                <h3>pPlay</h3>
-                <p>مشغل فيديو وصوت يدعم MKV/MP4/AVI والترجمة والبث من الشبكة.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="media">
-            <div>
-                <span class="card-cat">الوسائط والبث</span>
-                <h3>PS4 Media Player (NoPSN)</h3>
-                <p>نسخة معدلة من المشغل الرسمي تعمل بدون حساب PSN.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="media">
-            <div>
-                <span class="card-cat">الوسائط والبث</span>
-                <h3>YouTube (NoPSN)</h3>
-                <p>نسخة يوتيوب تعمل على الأجهزة المعدلة بدون تسجيل دخول.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="media">
-            <div>
-                <span class="card-cat">الوسائط والبث</span>
-                <h3>Twitch (NoPSN)</h3>
-                <p>لمتابعة البثوث المباشرة بدون الحاجة لحساب.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="media">
-            <div>
-                <span class="card-cat">الوسائط والبث</span>
-                <h3>Plex (NoPSN)</h3>
-                <p>للوصول إلى مكتبة الأفلام والمسلسلات على الشبكة المحلية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="media">
-            <div>
-                <span class="card-cat">الوسائط والبث</span>
-                <h3>Chiaki</h3>
-                <p>للتحكم عن بُعد (Remote Play) عبر الشبكة المحلية بميزات إضافية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <!-- 5. المحاكيات -->
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>RetroArch</h3>
-                <p>المحاكي الشامل لأجهزة PS1, PSP, NES, SNES, N64, Sega, Game Boy.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>pNES</h3>
-                <p>محاكي خفيف لجهاز Nintendo (NES).</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>pSNES</h3>
-                <p>محاكي خفيف لجهاز Super Nintendo (SNES).</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>pFBA</h3>
-                <p>محاكي ألعاب الأركيد (FinalBurn Alpha).</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>PPSSPP</h3>
-                <p>محاكي ألعاب PSP.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>PCSX ReARMed</h3>
-                <p>محاكي PS1 خفيف ومستقل.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>mGBA</h3>
-                <p>محاكي Game Boy Advance.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>ScummVM</h3>
-                <p>لتشغيل ألعاب المغامرات الكلاسيكية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>OpenBOR</h3>
-                <p>محرك لتشغيل ألعاب القتال التي يصنعها الهواة.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>EasyRPG</h3>
-                <p>لتشغيل ألعاب RPG Maker 2000/2003.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="emulators">
-            <div>
-                <span class="card-cat">المحاكيات</span>
-                <h3>CHIP-8</h3>
-                <p>محاكي الأجهزة القديمة الكلاسيكية.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <!-- 6. أدوات Linux -->
-        <div class="card" data-category="linux">
-            <div>
-                <span class="card-cat">لينكس</span>
-                <h3>PS4 Linux Loader</h3>
-                <p>لإقلاع وتحميل نظام Linux على الجهاز.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="linux">
-            <div>
-                <span class="card-cat">لينكس</span>
-                <h3>PSXITA Linux</h3>
-                <p>توزيعة لينكس مخصصة للـ PS4 (تأتي مع ملفات النظام والـ Loader).</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <!-- 7. أدوات الألعاب والمطورين -->
-        <div class="card" data-category="dev">
-            <div>
-                <span class="card-cat">أدوات المطورين</span>
-                <h3>Save Mounter</h3>
-                <p>لربط ملفات التخزين وفك تشفيرها ونقلها عبر FTP.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="dev">
-            <div>
-                <span class="card-cat">أدوات المطورين</span>
-                <h3>Icon Mask / Avatar Changer</h3>
-                <p>لتغيير أيقونة البروفايل (Avatar) أو صور المستخدم.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-        <div class="card" data-category="dev">
-            <div>
-                <span class="card-cat">أدوات المطورين</span>
-                <h3>PS4-FTP</h3>
-                <p>لتشغيل سيرفر FTP مستقل لنقل الملفات من وإلى الجهاز.</p>
-            </div>
-            <a href="ضع_رابط_الملف_هنا.pkg" class="btn">تحميل مباشر</a>
-        </div>
-
-    </div>
+    <div class="container" id="appList"></div>
 
     <footer>
         © 2026 YOUSEF_KRETOS.app | خاص يوسف كريتوس — تطوير وتصميم سيف
     </footer>
 
     <script>
+        // مصادر خارجية رسمية (يمكنك تبديل أي رابط برابط .pkg مباشر من مصدر خارجي)
+        const APPS = [
+            { cat: "stores", label: "المتاجر والـ PKG", name: "Itemzflow", desc: "مدير ألعاب وتطبيقات متقدم.", url: "https://github.com/LightningMods/Itemzflow/releases" },
+            { cat: "stores", label: "المتاجر والـ PKG", name: "EzRemote Client", desc: "عميل FTP/SMB/WebDAV لتثبيت PKG.", url: "https://github.com/cy33hc/ps4-ezremote-client/releases" },
+            { cat: "stores", label: "المتاجر والـ PKG", name: "Homebrew Store", desc: "المتجر الأساسي للتطبيقات المجانية.", url: "" },
+            { cat: "stores", label: "المتاجر والـ PKG", name: "Remote Package Installer", desc: "تثبيت PKG عن بُعد.", url: "" },
+            { cat: "stores", label: "المتاجر والـ PKG", name: "DirectPackageInstaller", desc: "إرسال الروابط وتثبيتها.", url: "" },
+            { cat: "stores", label: "المتاجر والـ PKG", name: "PS4-RPI", desc: "نسخة خفيفة من مثبت الحزم.", url: "" },
+
+            { cat: "system", label: "الملفات والنظام", name: "Apollo Save Tool", desc: "إدارة ملفات التخزين والتروفيات.", url: "https://github.com/bucanero/apollo-ps4/releases" },
+            { cat: "system", label: "الملفات والنظام", name: "Orbis Toolbox", desc: "أدوات للمطورين وواجهة النظام.", url: "https://github.com/OSM-Made/Orbis-Toolbox/releases" },
+            { cat: "system", label: "الملفات والنظام", name: "PS4-Xplorer 2.0", desc: "مدير ملفات النظام.", url: "" },
+            { cat: "system", label: "الملفات والنظام", name: "PS4 Temperature", desc: "مراقبة الحرارة والمروحة.", url: "" },
+            { cat: "system", label: "الملفات والنظام", name: "PS4 Toolset", desc: "أدوات فحص النظام.", url: "" },
+            { cat: "system", label: "الملفات والنظام", name: "PS4 Database Rebuilder", desc: "إعادة بناء قاعدة البيانات.", url: "" },
+            { cat: "system", label: "الملفات والنظام", name: "PS4 Update Blocker", desc: "منع التحديثات الرسمية.", url: "" },
+            { cat: "system", label: "الملفات والنظام", name: "Account Activator (OffAct)", desc: "تفعيل حساب الأوفلاين.", url: "" },
+
+            { cat: "cheats", label: "الغش والباتشات", name: "GoldHEN Cheats Menu", desc: "قوائم الشيتات لـ GoldHEN.", url: "https://github.com/GoldHEN/GoldHEN_Cheats_Repository/releases" },
+            { cat: "cheats", label: "الغش والباتشات", name: "PS4 Cheats Manager", desc: "إدارة ملفات الشيتات.", url: "" },
+            { cat: "cheats", label: "الغش والباتشات", name: "Game Patch Manager", desc: "إدارة باتشات الألعاب.", url: "" },
+            { cat: "cheats", label: "الغش والباتشات", name: "PS4-Debug", desc: "ربط أدوات التصحيح.", url: "" },
+
+            { cat: "media", label: "الوسائط والبث", name: "pPlay", desc: "مشغل وسائط وشبكة.", url: "" },
+            { cat: "media", label: "الوسائط والبث", name: "PS4 Media Player (NoPSN)", desc: "مشغل بدون PSN.", url: "" },
+            { cat: "media", label: "الوسائط والبث", name: "YouTube (NoPSN)", desc: "يوتيوب بدون تسجيل دخول.", url: "" },
+            { cat: "media", label: "الوسائط والبث", name: "Twitch (NoPSN)", desc: "بث مباشر بدون حساب.", url: "" },
+            { cat: "media", label: "الوسائط والبث", name: "Plex (NoPSN)", desc: "مكتبة وسائط محلية.", url: "" },
+            { cat: "media", label: "الوسائط والبث", name: "Chiaki", desc: "تحكم عن بُعد.", url: "" },
+
+            { cat: "emulators", label: "المحاكيات", name: "RetroArch", desc: "محاكي شامل للأجهزة الكلاسيكية.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "pNES", desc: "محاكي NES.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "pSNES", desc: "محاكي SNES.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "pFBA", desc: "محاكي أركيد.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "PPSSPP", desc: "محاكي PSP.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "PCSX ReARMed", desc: "محاكي PS1.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "mGBA", desc: "محاكي GBA.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "ScummVM", desc: "ألعاب مغامرات.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "OpenBOR", desc: "ألعاب قتال.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "EasyRPG", desc: "ألعاب RPG Maker.", url: "" },
+            { cat: "emulators", label: "المحاكيات", name: "CHIP-8", desc: "محاكي قديم.", url: "" },
+
+            { cat: "linux", label: "لينكس", name: "PS4 Linux Loader", desc: "إقلاع Linux.", url: "" },
+            { cat: "linux", label: "لينكس", name: "PSXITA Linux", desc: "توزيعة لينكس للـ PS4.", url: "" },
+
+            { cat: "dev", label: "أدوات المطورين", name: "Save Mounter", desc: "ربط ونقل التخزينات.", url: "" },
+            { cat: "dev", label: "أدوات المطورين", name: "Icon Mask / Avatar Changer", desc: "تغيير صورة البروفايل.", url: "" },
+            { cat: "dev", label: "أدوات المطورين", name: "PS4-FTP", desc: "سيرفر FTP مستقل.", url: "" }
+        ];
+
         let currentCategory = 'all';
+
+        function showNotice(msg) {
+            const bar = document.getElementById('noticeBar');
+            bar.textContent = msg;
+            bar.style.display = 'block';
+        }
+
+        function renderApps() {
+            const list = document.getElementById('appList');
+            list.innerHTML = '';
+
+            APPS.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('data-category', app.cat);
+
+                const top = document.createElement('div');
+                top.innerHTML = `
+                    <span class="card-cat">${app.label}</span>
+                    <h3>${app.name}</h3>
+                    <p>${app.desc}</p>
+                `;
+
+                const hasUrl = typeof app.url === 'string' && app.url.trim().startsWith('http');
+                const btn = document.createElement('a');
+                btn.className = hasUrl ? 'btn' : 'btn disabled';
+                btn.textContent = hasUrl ? (app.url.endsWith('.pkg') ? 'تحميل مباشر (.PKG)' : 'فتح مصدر التحميل') : 'بانتظار مصدر خارجي';
+
+                if (hasUrl) {
+                    btn.href = app.url.trim();
+                    if (app.url.endsWith('.pkg')) btn.setAttribute('download', '');
+                } else {
+                    btn.href = 'javascript:void(0)';
+                    btn.onclick = () => showNotice(`"${app.name}" ما مضاف له رابط مصدر خارجي بعد.`);
+                }
+
+                card.appendChild(top);
+                card.appendChild(btn);
+                list.appendChild(card);
+            });
+        }
 
         function setCategory(category, btn) {
             currentCategory = category;
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             filterApps();
         }
 
         function filterApps() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.card');
-
-            cards.forEach(card => {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            document.querySelectorAll('.card').forEach(card => {
                 const title = card.querySelector('h3').innerText.toLowerCase();
                 const desc = card.querySelector('p').innerText.toLowerCase();
                 const category = card.getAttribute('data-category');
-
-                const matchesSearch = title.includes(query) || desc.includes(query);
-                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
-
-                if (matchesSearch && matchesCategory) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
+                const matchesSearch = !query || title.includes(query) || desc.includes(query);
+                const matchesCategory = currentCategory === 'all' || category === currentCategory;
+                card.style.display = (matchesSearch && matchesCategory) ? 'flex' : 'none';
             });
         }
-    </script>
 
+        renderApps();
+    </script>
 </body>
 </html>
