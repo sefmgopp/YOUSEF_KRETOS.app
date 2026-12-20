@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.manifest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شروحات PS4 - يوسف وكريتوس</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2a0606 0%, #09090b 65%, #050505 100%);
+      color: #f4f4f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .host-box {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(18, 18, 22, 0.94);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 30px rgba(220, 38, 38, 0.22);
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: center;
+    }
+    .logo-wrap {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ef4444, #7f1d1d);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #18181b;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      color: #ef4444;
+      letter-spacing: 0.5px;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #d4d4d8;
+    }
+    .section-title {
+      font-size: 13px;
+      color: #fca5a5;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      background: linear-gradient(180deg, #b91c1c, #7f1d1d);
+      color: #ffffff;
+      border: 1px solid #ef4444;
+      border-radius: 11px;
+      padding: 13px 10px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn:hover {
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+    }
+    .btn.secondary {
+      background: #18181b;
+      border-color: #3f3f46;
+      color: #e4e4e7;
+      font-weight: normal;
+    }
+    .btn.secondary:hover {
+      border-color: #ef4444;
+    }
+    .status {
+      padding: 11px;
+      border-radius: 10px;
+      background: #09090b;
+      border: 1px solid #27272a;
+      color: #fca5a5;
+      font-size: 13px;
+    }
+    .footer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="host-box">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="شروحات PS4" />
+    </div>
+
+    <h1>شروحات PS4</h1>
+    <p class="subtitle">واجهة أدوات وحمولات مخصصة لإصدارات نظام PS4 المدعومة</p>
+
+    <div class="section-title">الحمولات الرئيسية</div>
+    <div class="grid">
+      <button class="btn" onclick="runPayload('goldhen.bin')">تفعيل GoldHEN</button>
+      <button class="btn" onclick="runPayload('hen.bin')">تفعيل HEN</button>
+    </div>
+
+    <div class="section-title">أدوات إضافية وشروحات</div>
+    <div class="grid">
+      <button class="btn secondary" onclick="runPayload('ftp.bin')">تشغيل FTP</button>
+      <button class="btn secondary" onclick="runPayload('dumper.bin')">أداة Dump</button>
+      <button class="btn secondary" onclick="showInfo('ملاحظة: تأكد من مطابقة ملفات الحمولة لإصدار نظام PS4 الخاص بك.')">تعليمات الشرح</button>
+    </div>
+
+    <div class="status" id="statusBox">الحالة: جاهز للتشغيل</div>
+    <div class="footer">إعداد وتصميم: يوسف • كريتوس</div>
+  </div>
+
+  <script>
+    function runPayload(fileName) {
+      document.getElementById('statusBox').textContent = 'جاري تحميل الملف: ' + fileName;
+      // اربط هنا دالة إرسال الحمولة الخاصة بنسخة الاستغلال لديك
+    }
+
+    function showInfo(msg) {
+      document.getElementById('statusBox').textContent = msg;
+    }
+  </script>
+</body>
+</html>
